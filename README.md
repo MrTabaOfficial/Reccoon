@@ -19,7 +19,7 @@ where other recorders cost frames and cause stutter.
 </p>
 
 <p align="center">
-  <img src="docs/images/home.png" width="720" alt="Reccoon Classic: a big Start recording button, Save instant replay, Go live, what gets recorded, and the last saved recording">
+  <img src="docs/images/home.png" width="720" alt="Reccoon Classic in its dark look: a big red Start recording button, Save instant replay, Go live, what gets recorded, and the last saved recording">
 </p>
 
 ## Why it's light
@@ -65,7 +65,7 @@ Under the hood, everything talks to Windows directly through Microsoft's own Rus
 | Push-to-talk | Raw Input, the way games read keys and mouse buttons; the game still gets them too |
 | Windows and tray | [Slint](https://slint.dev) with its software renderer: no GPU memory for the window, all of it freed when you close it |
 
-The whole app is two programs, `reccoon.exe` and `reccoon-cli.exe`, about 28 MB together.
+The whole app is two programs, `reccoon.exe` and `reccoon-cli.exe`, about 40 MB together.
 
 ## Features
 
@@ -73,7 +73,8 @@ The whole app is two programs, `reccoon.exe` and `reccoon-cli.exe`, about 28 MB 
   - **Classic:** the simple recorder. One button records a monitor, a region you draw or one window.
   - **Studio:** a scene editor like OBS or Streamlabs. Put monitors, windows, games, your camera, pictures and text
     where you want them, in as many scenes as you like; the scene you're on is what's recorded,
-    replayed and streamed, and you can switch scenes while recording or live.
+    replayed and streamed, and you can switch scenes while recording or live, also with a shortcut
+    for each scene, without leaving your game.
 - **Live streaming** to YouTube, Twitch, TikTok, or any RTMP / RTMPS server (Kick, Facebook, your
   own), also while recording, up to 1440p. A weak connection lowers the bitrate instead of freezing,
   and a dropped one reconnects by itself. Stream keys stay in Windows Credential Manager.
@@ -99,7 +100,7 @@ The whole app is two programs, `reccoon.exe` and `reccoon-cli.exe`, about 28 MB 
 - **Crash-safe:** if the PC freezes or loses power, everything recorded until then still plays.
 - **Captures:** every video Reccoon saved, by month, with a picture of each: play, trim or compress,
   show in folder, or delete to the Recycle Bin.
-- **Trim and Compress for Discord:** keep part of a video without re-encoding, or make it fit 10, 50 or 500 MB
+- **Trim and compress for Discord:** keep part of a video without re-encoding, or make it fit 10, 50 or 500 MB
   (Discord's limits). Then *Copy* and paste it straight into Discord.
 - **Doctor:** plain-language warnings, e.g. a muted microphone, a nearly full drive, recording to a hard
   disk, a GPU at 100 %.
@@ -107,11 +108,11 @@ The whole app is two programs, `reccoon.exe` and `reccoon-cli.exe`, about 28 MB 
   focus and never show up in recordings. Reccoon's own windows stay out of your recordings and streams too.
 
 <p align="center">
-  <img src="docs/images/studio.png" width="720" alt="Reccoon Studio: the scene being recorded and streamed, with its scenes, items and mixer below, and REC and Go live">
+  <img src="docs/images/studio.png" width="720" alt="Reccoon Studio: the scene being recorded and streamed, with its scenes, items and mixer below, and the Record and Go live buttons">
 </p>
 
 <p align="center">
-  <img src="docs/images/edit.png" width="300" alt="An item's Edit window: the whole monitor or one window, and its exact place and size">
+  <img src="docs/images/edit.png" width="300" alt="An item's own window: a whole monitor or one window, and its exact place and size">
   <img src="docs/images/stream.png" width="560" alt="Stream page: YouTube, Twitch, TikTok or a server of your own, the stream key, and the quality">
 </p>
 
@@ -155,8 +156,8 @@ starts with Windows, it waits there). Click the tray icon to open the window; ri
 | **Alt+F8** | Add a marker |
 | **Alt+F7** | Pause / resume |
 
-You can change them on the Shortcuts page. Recordings go to `Videos\Reccoon` (change it on the Saving page)
-and are named like `Reccoon 2026-10-20 21-14-03.mp4`.
+You can change them on the Shortcuts page, and add ones for going live and for each scene in Studio.
+Recordings go to `Videos\Reccoon` (change it on the Saving page) and are named like `Reccoon 2026-10-20 21-14-03.mp4`.
 
 Everything you've saved is on the **Captures** page, by month. To trim or compress a video, use
 **Trim or compress** there or next to the last saved recording on Home, or right-click the tray icon

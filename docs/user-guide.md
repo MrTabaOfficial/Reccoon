@@ -26,6 +26,8 @@ Everything Reccoon does, in the order you'll meet it. For a quick overview, see 
 3. On first start, a 10-second test finds the best quality your PC can record without slowing
    games down.
 
+The pages come in dark and light, like your Windows.
+
 Closing the window doesn't quit Reccoon. It keeps running in the tray (the raccoon icon next to
 the clock), where it uses no CPU and well under 1 MB of memory. Click the tray icon to open the
 window, and right-click it for a menu (record, go live, trim a video, quit).
@@ -40,7 +42,7 @@ Reccoon is two apps in one. Switch any time in **Settings → About → Edition*
 - **Classic** is a simple recorder. One button records your whole screen, a region you draw or
   one window. **Go live** streams the same picture.
 - **Studio** is a scene editor, like OBS or Streamlabs. You place monitors, windows, games,
-  pictures and text where you want them, in as many scenes as you like. **The scene you're on is
+  your camera, pictures and text where you want them, in as many scenes as you like. **The scene you're on is
   what gets recorded, replayed and streamed**, and you can switch scenes or move things while
   you're recording or live.
 
@@ -59,7 +61,7 @@ line of the summary to change it.
 What to record is on the **Video** page:
 
 - **Full screen:** a whole monitor. With several monitors, pick which.
-- **Region:** press **Draw region…** and drag a rectangle on the screen.
+- **Region:** press **Draw region** and drag a rectangle on the screen.
 - **Window:** one program's window, even when other windows cover it.
 
 Recordings are saved in `Videos\Reccoon` (change it in **Settings → Saving**), named like
@@ -69,8 +71,9 @@ up to that moment still plays.
 ## The editor (Studio)
 
 In Studio, the editor is your home: the picture at the top, and **Scenes**, **Items** and
-**Mixer** below it. The bar at the bottom has **REC**, **Save replay**, your stream's
-platform and quality, and **Go live**.
+**Mixer** below it. The bar at the bottom has **Record**, **Save replay** (when Instant replay is
+on), your stream's platform and quality, and **Go live**. If something needs your attention, a
+message at the top says so, with a button that opens the right page.
 
 ### Scenes
 
@@ -78,15 +81,16 @@ platform and quality, and **Go live**.
 - Click the pencil on the shown scene to rename it. Right-click a scene for **Rename**,
   **Duplicate** and **Delete**.
 - Drag a scene up or down to reorder the list.
-- **Transition** under the list: how a switch looks in the recording, replay and stream.
-  **Fade 0.3 s** (the default), 0.5 s or 1 s blends the old scene into the new one; **Cut**
-  switches at once. Moving or editing items in the shown scene always changes it at once.
+- **Fade** under the list: how long the old scene blends into the new one when you switch, in
+  the recording, replay and stream: 0.3 s (the default), 0.5 s or 1 s. **None** switches at
+  once. Moving or editing items in the shown scene always changes it at once.
+- Give a scene its own shortcut on **Settings → Shortcuts**, to switch without leaving your game.
 
 ### Items
 
 **+** in Items adds:
 
-- **Screen…:** a whole monitor (**Full screen**) or one program (**Window**).
+- **Screen…:** a whole **Monitor** or one program (**Window**).
 - **Game capture…:** a game. The list shows only games: the ones Windows recognises as games on
   your PC, and games from Steam, Epic, Xbox, Riot, GOG, Ubisoft, EA, Rockstar or Battle.net
   folders. If the game isn't running yet, add it anyway: it stays black until you start the
@@ -113,19 +117,19 @@ Screens and windows always keep their own shape, so nothing is stretched. If you
 captured window, its item follows. Windows show only what the program draws, without an empty
 title bar.
 
-### The Edit window
+### Editing an item
 
-Each item has its own window with everything about it:
+Each item has its own window with everything about it (right-click it, then **Edit…**):
 
-- **Screens:** **Full screen** (choose a monitor) or **Window** (choose a program). ↻ updates
-  the list after you open something new.
+- **Screens:** **Monitor** or **Window** (choose a program). **Refresh** updates the list after
+  you open something new.
 - **Games:** the list of running games.
 - **Cameras:** the cameras connected to your PC.
-- **Pictures:** **Change…** picks another file.
+- **Pictures:** **Change** picks another file. **Keep its shape** resizes it without stretching.
 - **Text:** the text, a colour (five swatches or any `#RRGGBB`), and a dark outline that keeps
   it readable on any background. The text is as tall as its box.
-- **Position and size** in pixels of the final picture, **Fill the picture** and **Center**.
-- **Shown** and **Locked**.
+- **Place and size** in pixels of the final picture, **Fill the picture** and **Centre it**.
+- **Show it** and **Lock it**.
 
 Every change shows at once, in the editor and in a recording or stream that's running.
 
@@ -144,13 +148,14 @@ hiding off in **Settings → Saving**.
 Each sound device and microphone has a level meter and a volume slider. When you record only
 certain apps, the mixer shows those apps instead of the devices. Volumes change at once,
 also while you record or are live: the sound glides to the new level, so viewers hear no
-click. Editing tracks always keep the full level. If a microphone sends only silence, the mixer says *"Silent: muted on the
-headset?"*, because a muted headset is the usual reason.
+click. Editing tracks always keep the full level. If a
+microphone sends only silence, the mixer says *"Muted on the headset?"*, because that's the usual
+reason.
 
 ## Instant replay
 
-Turn on **Settings → Replay → Keep the last moments ready to save**. Reccoon then keeps the last
-30 seconds to 5 minutes (you choose), and **Alt+F10** (or *Save instant replay*) saves them as a
+Turn on **Settings → Replay → Keep a replay ready**. Reccoon then keeps the last
+30 seconds to 5 minutes (drag the handle to choose), and **Alt+F10** (or *Save replay now*) saves them as a
 video. It works while you record too.
 
 The moments are kept in memory, or on disk if your PC is short of RAM (**Where the last
@@ -229,15 +234,17 @@ picture to play it. The buttons:
 
 **Trim or compress** (also on Home next to the last saved video, and in the tray menu):
 
-- **Part to keep:** drag the two handles, or type Start and End times.
-- **Save trimmed copy:** keeps that part instantly, at full quality, with every sound track.
-- **Compress for Discord:** makes the part fit 10 MB, 50 MB or 500 MB (Discord's limits), or a
-  size you type. Then **Copy** and paste it straight into Discord with Ctrl+V.
+- **Part to keep:** drag the two ends, or type the times.
+- **Save trimmed copy:** saves that part as it is: instantly, at full quality, with every sound
+  track.
+- **Make it fit Discord:** makes the part fit 10 MB, 50 MB or 500 MB (Discord's limits), or a
+  size you type. Press **Compress**, then **Copy** and paste it straight into Discord with Ctrl+V.
 
 ## Settings
 
-- **Video:** resolution and FPS (up to what your monitor shows), and *Test this PC* to find the
-  best quality again. Options marked **⚡ strong PC** (4K, 120 fps) are for strong PCs, and
+- **Video:** the mouse cursor on or off, resolution and FPS (up to what your monitor shows), the
+  bitrate if you want to choose it yourself, and **Test this PC** to find the best quality again.
+  Options marked **⚡ strong PC** (4K, 120 fps) are for strong PCs, and
   Reccoon warns you if the test found them too much for yours. **Advanced** has:
   - the codec (HEVC, H.264 or AV1): only the ones your graphics card can record are listed
     (AV1 needs a recent one, such as an RTX 40, a Radeon RX 7000 or an Intel Arc);
@@ -245,8 +252,8 @@ picture to play it. The buttons:
     finish, what video editors and FPS counters expect) or *Only when something moves* (a still
     desktop costs almost nothing, which saves power on a laptop with Instant replay always on;
     games move all the time, so they're recorded at the full FPS either way);
-  - adaptive mode, which records fewer frames for a while when a game needs the whole graphics
-    card.
+  - **Ease off while a game needs the whole graphics card:** records fewer frames for a while, so
+    the game stays smooth.
 - **Saving:**
   - the recordings folder;
   - short messages in a corner of the screen ("Replay saved"), which never take focus from
@@ -254,7 +261,7 @@ picture to play it. The buttons:
   - a sound when recording starts and stops;
   - hiding Reccoon's windows while recording or live;
   - starting with Windows.
-- **Shortcuts:** change any shortcut, or turn it off.
+- **Shortcuts:** change any shortcut, or turn it off; see [Shortcuts](#shortcuts).
 - **Debug**, for finding problems. It shows at the bottom of the menu once you turn on
   **About → Debug mode** (turning it off also turns its tools off):
   - **This PC:** your Reccoon version, Windows, graphics card and driver, monitors and encoders.
@@ -262,7 +269,13 @@ picture to play it. The buttons:
   - **Logs:** **Open logs**, and **Detailed logging** (much more detail; turn it off afterwards).
   - **Frame report:** each recording and stream writes what happened to every frame into a text
     file (**Open reports**): when the game or Windows drew no new picture while things moved,
-    when a frame was dropped, and when the PC was too busy for Reccoon.
+    when a frame was dropped, and when the PC was too busy for Reccoon. Every second it also
+    measures how full the graphics card's memory is, how long Reccoon's own work waited for the
+    graphics card, and how long the encoder took no frame; so a dropped frame says why. The
+    report ends with **What this report says**: the likely cause in plain words, and what helps.
+  - **Compare colour steps** (with a frame report): the recording switches every minute between
+    Reccoon's own colour step and the graphics driver's, and the report says which lost fewer
+    frames. For finding problems only; leave it off otherwise.
   - **Check a video's FPS:** choose any MP4 (also from other apps or YouTube) and see how many
     frames each second has, a timeline with the dips in red, and where frames are missing. It
     reads only the timestamps, so it takes a second.
@@ -283,6 +296,13 @@ picture to play it. The buttons:
 | **Alt+F8** | Add a marker |
 | **Alt+F7** | Pause / resume |
 
+Two more are off until you pick keys for them on the Shortcuts page:
+
+- **Go live / end stream.** Press it twice: the first press only asks, in a message in the corner
+  of the screen, and a second one within 4 seconds does it. So nobody goes live by accident.
+- **Scenes** (Studio): one shortcut for each scene. The scene fades in the recording and the stream
+  as when you click it. A scene keeps its shortcut when you rename or move it.
+
 They work everywhere, also inside games. If another program already uses one, Reccoon tells you
 on Home and on the Shortcuts page.
 
@@ -293,7 +313,7 @@ Protected video (Netflix and similar) always records black. A few games in exclu
 screen do too: switch the game to borderless or windowed full screen.
 
 **My game isn't in the Game capture list.**
-Start the game, then press ↻ in the Edit window. If it's still missing, Windows doesn't know it
+Start the game, then press **Refresh** in the item's window. If it's still missing, Windows doesn't know it
 as a game: add it with **Screen… → Window** instead.
 
 **A Screen or Game item is black.**
@@ -314,7 +334,7 @@ camera*.
 While you record or are live, Reccoon hides its windows from all captures, screenshots
 included. Stop first, or turn this off in **Settings → Saving**.
 
-**The mixer says "Silent: muted on the headset?"**
+**The mixer says "Muted on the headset?"**
 Your microphone sends only silence. Check the mute switch on your headset or its cable.
 
 **"Couldn't go live".**
@@ -324,14 +344,17 @@ up in YouTube Studio first.
 
 **The recording stutters now and then.**
 Turn on **Settings → About → Debug mode**, then **Debug → Write a frame report**, record the
-moment again, and open the report (**Open reports**). Lines marked "!" say when and why: *no new picture* means the
-game or Windows drew nothing new (the game itself hitched), *dropped* means the encoder fell
-behind, and *timer woke late* means the PC was too busy. **Check a video's FPS** on the same page
-shows the whole video's timeline. Attach a support file (**Save a support file**) if you ask for
-help.
+moment again, and open the report (**Open reports**). Its end, **What this report says**, gives
+the likely cause. Lines marked "!" say when and why: *no new picture* means the game or Windows
+drew nothing new (the game itself hitched); *dropped* says whether Reccoon's work waited for a
+graphics card the game kept busy, or the encoder stopped; *the graphics card's memory is full*
+means the game uses nearly all of it; and *timer woke late* means the PC was too busy. **Check a
+video's FPS** on the same page shows the whole video's timeline. Attach a support file (**Save a
+support file**) if you ask for help.
 
 **The PC test or a recording says a quality is too much.**
-Pick the recommended quality on the Video page, or leave adaptive mode on so games stay smooth.
+Pick the recommended quality on the Video page, or keep **Ease off while a game
+needs the whole graphics card** on (Video, Advanced) so games stay smooth.
 
 **Where are my settings and logs?**
 Settings: `%APPDATA%\Reccoon\settings.json`. Logs: `%LOCALAPPDATA%\Reccoon\logs`. If you report a
